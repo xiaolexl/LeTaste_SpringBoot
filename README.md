@@ -58,31 +58,32 @@ LeTaste（乐味）是一个现代化的美食点评平台，用户可以在这�
 
 ## 📁 项目结构
 
-LeTaste/ ├── src/main/java/com/itxiaole/letaste/ 
-│ ├── annotation/ # 自定义注解（权限控制） 
-│ ├── config/ # 配置类 
-│ ├── context/ # 上下文管理 
-│ ├── controller/ # 控制器层 │ 
-│ ├── AiController # AI 对话接口 │ 
-│ ├── DishController # 菜品管理接口 │ 
-│ ├── ReviewController # 评论管理接口
-│ │ └── UserController # 用户接口 
-│ ├── exception/ # 异常处理
-│ ├── handler/ # 全局异常处理器 
-│ ├── interceptor/ # 拦截器
-│ ├── mapper/ # 数据访问层 
-│ ├── pojo/ # 实体类 │
-│ ├── dto/ # 数据传输对象 │
-│ ├── vo/ # 视图对象 │ 
-│ ├── Dish.java # 菜品实体 │ 
-│ ├── Review.java # 评论实体 
-│ │ └── User.java # 用户实体
-│ ├── properties/ # 配置属性 
-│ ├── service/ # 业务逻辑层 
-│ ├── tool/ # 工具类 
-│ └── utils/ # 工具类（JWT 等） 
-└── src/main/resources/ 
-└── application.yml # 配置文件
+LeTaste/
+├── src/main/java/com/itxiaole/letaste/
+│   ├── annotation/          # 自定义注解（如：权限控制、日志记录等）
+│   ├── config/              # 项目配置类（如：RedisConfig, WebMvcConfig）
+│   ├── context/             # 上下文管理（如：ThreadLocal 保存当前用户信息）
+│   ├── controller/          # 控制器层（接口定义）
+│   │   ├── AiController     # AI 对话相关接口
+│   │   ├── DishController   # 菜品管理接口
+│   │   ├── ReviewController # 评论管理接口
+│   │   └── UserController   # 用户管理接口
+│   ├── exception/           # 自定义异常类
+│   ├── handler/             # 全局异常处理器及特殊处理器
+│   ├── interceptor/         # 拦截器（如：JWT 登录校验）
+│   ├── mapper/              # 数据访问层（MyBatis/MyBatis-Plus 接口）
+│   ├── pojo/                # 实体类模块
+│   │   ├── dto/             # 数据传输对象（接收前端传入的参数）
+│   │   ├── vo/              # 视图对象（返回给前端展示的对象）
+│   │   ├── Dish.java        # 菜品持久化对象
+│   │   ├── Review.java      # 评论持久化对象
+│   │   └── User.java        # 用户持久化对象
+│   ├── properties/          # 自定义配置属性类（与 application.yml 映射）
+│   ├── service/             # 业务逻辑层接口及实现类
+│   ├── tool/                # 通用业务工具类
+│   └── utils/               # 基础工具类（如：JWT、MD5、日期处理等）
+└── src/main/resources/
+    └── application.yml      # 全局配置文件
 ## ⚙️ 配置说明
 
 ### 数据库配置
